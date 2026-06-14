@@ -1,0 +1,11 @@
+tessera-vectors — Tessera conformance vectors (TesseraID, TesseraHash, TesseraSeal)
+Copyright 2026 Bahram Samani
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Generated from the hub repository (github.com/barum/tessera).
+
+NOTE (pre-publication): the copyright attribution above is the maintainer's draft
+declaration. Portions of the source repository were authored during employment under a
+corporate email identity; an employer IP carve-out or acknowledgment should be confirmed
+and recorded before this repository or any artifact is published publicly.

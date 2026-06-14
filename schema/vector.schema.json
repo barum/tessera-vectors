@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/barum/tessera-vectors/schema/vector.schema.json",
+  "title": "Tessera conformance vector file",
+  "description": "A vector file is a JSON array of records. Each record has a unique `name` and an `op` selecting the operation under test, plus op-specific input/expected fields. Records are FROZEN append-only: an existing record's bytes never change; a new vectors release is a strict superset of the previous one (enforced by check-vector-freeze.sh).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "op"],
+    "properties": {
+      "name": { "type": "string", "description": "Unique record identifier within the file (freeze key)." },
+      "op": {
+        "type": "string",
+        "description": "Operation under test. Families: tessera-id { decode, encode_b64url, decode_b64url, encode_crockford, decode_crockford, invalid, hlc_overflow, hlc_drift, min_timestamp }; tessera-hash { tessera_hash_decode, tessera_hash_encode_b64, tessera_hash_decode_b64, tessera_hash_encode_crockford, tessera_hash_decode_crockford, tessera_hash_hash_only, tessera_hash_verify, tessera_hash_invalid }; tessera-seal { decrypt, decrypt_should_fail, peek_header, peek_header_should_fail, ad_binding, commitment, min_timestamp, invalid, and the hybrid_* equivalents }."
+      },
+      "doc": { "type": "string", "description": "Present on non-executable documentation pseudo-records; runners MUST emit SKIP for these." },
+      "input_hex": { "type": "string", "pattern": "^[0-9a-fA-F]*$" },
+      "header_hex": { "type": "string", "pattern": "^[0-9a-fA-F]*$" },
+      "envelope_hex": { "type": "string", "pattern": "^[0-9a-fA-F]*$" },
+      "expected": { "type": "object", "description": "Op-specific expected outputs for positive records." },
+      "error_kind": { "type": "string", "description": "For *_should_fail records: the structural error class the decoder MUST return (e.g. INVALID_LEN, UNKNOWN_VARIANT, UNKNOWN_SUITE, BAD_KEY, DECRYPT_FAILED)." },
+      "expects_error": { "type": "string", "description": "For tessera-id/hash negative records: the rejection class (e.g. HLC_DRIFT, INVALID_LEN, UNKNOWN_VARIANT)." }
+    },
+    "additionalProperties": true
+  }
+}
