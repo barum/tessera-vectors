@@ -17,7 +17,7 @@ runs its native test suite against these exact vectors.
 ```
 vectors/tessera-id/*.json      (9 files, 97 records)
 vectors/tessera-hash/*.json    (8 files, 138 records)
-vectors/tessera-seal/*.json    (9 files, 67 records incl. 9 hybrid suite-0x06)
+vectors/tessera-seal/*.json    (10 files, 68 records incl. 9 hybrid suite-0x06 + 1 kyberslash regression)
 schema/vector.schema.json      JSON Schema for the record shape
 RUNNER-PROTOCOL.md             the contract: ops, PASS/FAIL/SKIP, record-count reconciliation, freeze
 check-vector-freeze.sh         append-only enforcer (existing record bytes never change)
@@ -27,7 +27,7 @@ VERSION                        the frozen record set version (matches the hub re
 ## Using it
 
 1. Pin as a submodule at a tag: `git submodule add https://github.com/barum/tessera-vectors _vectors`
-   then `git -C _vectors checkout v1.3.1`.
+   then `git -C _vectors checkout v1.3.2`.
 2. Drive your implementation through every record per [RUNNER-PROTOCOL.md](RUNNER-PROTOCOL.md) and
    assert the per-language PASS/FAIL/SKIP counts in that document.
 

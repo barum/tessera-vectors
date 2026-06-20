@@ -1,5 +1,5 @@
 hub_repo=github.com/barum/tessera
-hub_sha=48d8c938c9b0ed44a21aae02ebc8584c253a2ad7
+hub_sha=c55fb19a0997f4177b4329e0c5757cf24c11a1be
 hub_ref=HEAD
 generated_from=*/conformance/vectors/
-note=frozen append-only KAT set; v1.3.1 + hybrid 0x06 (TSEAL-00030..34)
+note=frozen append-only KAT set; v1.3.2 + kyberslash regression (TSEAL-00050); v1.3.1 + hybrid 0x06 (TSEAL-00030..34)
