@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REF="${1:-HEAD}"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
 fail=0
