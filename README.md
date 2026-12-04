@@ -1,3 +1,5 @@
+> **Archived.** This mirror is no longer updated. The project is now **Ostrakon** and is developed and published from the monorepo: https://github.com/barum/ostrakon
+
 # tessera-vectors
 
 Frozen, versioned **conformance vectors** (known-answer tests) for the Tessera wire formats —
